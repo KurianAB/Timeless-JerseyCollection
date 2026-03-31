@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize | Timeless</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <img src="assets/images/logo.png" alt="Timeless Logo" height="40">
+    <span>Timeless</span>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="customize.html" class="active">Customize</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="customize-page">
+  <h2>Customize Your Jersey</h2>
+
+  <div class="customize-container">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+
+      <form onsubmit="return submitCustomization()">
+
+        <label>Select Club:</label>
+        <select id="club" onchange="changeJersey()" required>
+          <option value="">-- Select Club --</option>
+          <option value="arsenal">Arsenal</option>
+          <option value="bayern">Bayern Munich</option>
+          <option value="barcelona">Barcelona</option>
+
+          <option value="default">Chelsea</option>
+          <option value="default">Manchester United</option>
+          <option value="default">Liverpool</option>
+          <option value="default">Real Madrid</option>
+          <option value="default">Juventus</option>
+          <option value="default">AC Milan</option>
+          <option value="default">Paris Saint-Germain</option>
+        </select>
+
+        <label>Select Year:</label>
+        <select id="year" required></select>
+
+        <label>Select Size:</label>
+        <select id="size" required>
+          <option>XS</option>
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>2XL</option>
+        </select>
+
+        <button type="submit">Confirm Selection</button>
+
+      </form>
+
+      <img id="jerseyPreview" src="assets/images/default.jpg">
+
+      <p id="result"></p>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+      <label>Jersey Number:</label>
+      <input type="number" id="jerseyNumber" value="10" onchange="drawJersey()">
+
+      <h3>Design Your Jersey</h3>
+
+      <canvas id="jerseyCanvas" width="300" height="200"></canvas>
+
+      <label>Choose Color:</label>
+      <input type="color" id="colorPicker" onchange="drawJersey()">
+
+    </div>
+
+  </div>
+
+  <h3 class="size-heading">Size Chart (in Inches)</h3>
+
+  <table class="size-chart">
+    <tr>
+      <th>Size</th>
+      <th>Length</th>
+      <th>Chest</th>
+      <th>Shoulder</th>
+      <th>Armhole</th>
+      <th>Sleeve Length</th>
+    </tr>
+    <tr><td>XS</td><td>24.5</td><td>37</td><td>16</td><td>8.5</td><td>7.5</td></tr>
+    <tr><td>S</td><td>25.5</td><td>39</td><td>17</td><td>9</td><td>8</td></tr>
+    <tr><td>M</td><td>26.5</td><td>41</td><td>18</td><td>9.5</td><td>8.5</td></tr>
+    <tr><td>L</td><td>27.5</td><td>43</td><td>19</td><td>10</td><td>9</td></tr>
+    <tr><td>XL</td><td>28.5</td><td>45</td><td>20</td><td>10.5</td><td>9.5</td></tr>
+    <tr><td>2XL</td><td>29.5</td><td>47</td><td>21</td><td>11</td><td>10</td></tr>
+  </table>
+
+</section>
+
+<footer class="footer">
+  <p>© 2026 Timeless</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
